@@ -1,0 +1,386 @@
+{
+  "basics": {
+    "title": "Quantum Computing Fundamentals",
+    "description": "Master the core concepts of quantum computing",
+    "lessons": [
+      {
+        "id": "what-is-quantum",
+        "title": "What is Quantum Computing?",
+        "duration": "15 min",
+        "difficulty": "beginner",
+        "content": {
+          "introduction": "Quantum computing harnesses the principles of quantum mechanics to process information in fundamentally new ways.",
+          "key_points": [
+            "Classical computers use bits (0 or 1) while quantum computers use qubits",
+            "Qubits can exist in superposition - both 0 and 1 simultaneously",
+            "Quantum computers can solve certain problems exponentially faster",
+            "Applications include cryptography, optimization, and drug discovery"
+          ],
+          "interactive_elements": [
+            {
+              "type": "comparison",
+              "title": "Classical vs Quantum",
+              "classical": "Deterministic, sequential processing",
+              "quantum": "Probabilistic, parallel processing"
+            }
+          ]
+        }
+      },
+      {
+        "id": "qubits-explained",
+        "title": "Understanding Qubits",
+        "duration": "20 min",
+        "difficulty": "beginner",
+        "content": {
+          "introduction": "A qubit is the fundamental unit of quantum information, analogous to classical bits but with quantum properties.",
+          "key_points": [
+            "Qubits can be in state |0⟩, |1⟩, or any superposition α|0⟩ + β|1⟩",
+            "The coefficients α and β are complex numbers called amplitudes",
+            "Measurement collapses the qubit to either |0⟩ or |1⟩",
+            "Physical implementations include photons, electrons, and atoms"
+          ],
+          "mathematical_notation": {
+            "state_vector": "|ψ⟩ = α|0⟩ + β|1⟩",
+            "normalization": "|α|² + |β|² = 1",
+            "probability_0": "P(0) = |α|²",
+            "probability_1": "P(1) = |β|²"
+          },
+          "exercises": [
+            {
+              "question": "If a qubit is in state |ψ⟩ = (1/√2)|0⟩ + (1/√2)|1⟩, what's the probability of measuring 0?",
+              "answer": "50% or 0.5",
+              "explanation": "P(0) = |1/√2|² = 1/2 = 0.5"
+            }
+          ]
+        }
+      },
+      {
+        "id": "superposition",
+        "title": "Quantum Superposition",
+        "duration": "25 min",
+        "difficulty": "intermediate",
+        "content": {
+          "introduction": "Superposition allows quantum systems to exist in multiple states simultaneously, enabling quantum parallelism.",
+          "key_points": [
+            "Superposition is created by applying quantum gates like Hadamard",
+            "Multiple qubits can create exponentially large superposition spaces",
+            "Interference effects can amplify correct answers and cancel wrong ones",
+            "Decoherence destroys superposition through environmental interaction"
+          ],
+          "examples": [
+            {
+              "title": "Single Qubit Superposition",
+              "description": "H|0⟩ = (1/√2)(|0⟩ + |1⟩)",
+              "visualization": "Equal probability of measuring 0 or 1"
+            },
+            {
+              "title": "Two Qubit Superposition",
+              "description": "H⊗H|00⟩ = (1/2)(|00⟩ + |01⟩ + |10⟩ + |11⟩)",
+              "visualization": "Equal probability across all four states"
+            }
+          ]
+        }
+      },
+      {
+        "id": "entanglement",
+        "title": "Quantum Entanglement",
+        "duration": "30 min",
+        "difficulty": "intermediate",
+        "content": {
+          "introduction": "Entanglement creates correlations between qubits that persist regardless of physical separation.",
+          "key_points": [
+            "Entangled qubits cannot be described independently",
+            "Measuring one qubit instantly affects its entangled partner",
+            "Bell states are maximally entangled two-qubit states",
+            "Entanglement is essential for quantum algorithms and communication"
+          ],
+          "bell_states": [
+            "|Φ⁺⟩ = (1/√2)(|00⟩ + |11⟩)",
+            "|Φ⁻⟩ = (1/√2)(|00⟩ - |11⟩)",
+            "|Ψ⁺⟩ = (1/√2)(|01⟩ + |10⟩)",
+            "|Ψ⁻⟩ = (1/√2)(|01⟩ - |10⟩)"
+          ],
+          "applications": [
+            "Quantum teleportation",
+            "Quantum key distribution",
+            "Quantum error correction",
+            "Quantum algorithms"
+          ]
+        }
+      }
+    ]
+  },
+  "gates": {
+    "title": "Quantum Gates and Circuits",
+    "description": "Learn to manipulate quantum states with quantum gates",
+    "lessons": [
+      {
+        "id": "single-qubit-gates",
+        "title": "Single Qubit Gates",
+        "duration": "25 min",
+        "difficulty": "beginner",
+        "content": {
+          "introduction": "Single qubit gates are the building blocks of quantum circuits, performing rotations on the Bloch sphere.",
+          "gates": [
+            {
+              "name": "Pauli-X",
+              "symbol": "X",
+              "matrix": "[[0,1],[1,0]]",
+              "description": "Bit flip gate - rotates π around X-axis",
+              "effect": "|0⟩ → |1⟩, |1⟩ → |0⟩"
+            },
+            {
+              "name": "Pauli-Y",
+              "symbol": "Y",
+              "matrix": "[[0,-i],[i,0]]",
+              "description": "Bit and phase flip - rotates π around Y-axis",
+              "effect": "|0⟩ → i|1⟩, |1⟩ → -i|0⟩"
+            },
+            {
+              "name": "Pauli-Z",
+              "symbol": "Z",
+              "matrix": "[[1,0],[0,-1]]",
+              "description": "Phase flip gate - rotates π around Z-axis",
+              "effect": "|0⟩ → |0⟩, |1⟩ → -|1⟩"
+            },
+            {
+              "name": "Hadamard",
+              "symbol": "H",
+              "matrix": "[[1,1],[1,-1]]/√2",
+              "description": "Creates superposition - rotates π around X+Z axis",
+              "effect": "|0⟩ → (|0⟩+|1⟩)/√2, |1⟩ → (|0⟩-|1⟩)/√2"
+            }
+          ]
+        }
+      },
+      {
+        "id": "multi-qubit-gates",
+        "title": "Multi-Qubit Gates",
+        "duration": "30 min",
+        "difficulty": "intermediate",
+        "content": {
+          "introduction": "Multi-qubit gates create entanglement and enable complex quantum operations.",
+          "gates": [
+            {
+              "name": "CNOT",
+              "symbol": "⊕",
+              "description": "Controlled-NOT gate - flips target if control is |1⟩",
+              "matrix_size": "4x4",
+              "truth_table": [
+                "|00⟩ → |00⟩",
+                "|01⟩ → |01⟩",
+                "|10⟩ → |11⟩",
+                "|11⟩ → |10⟩"
+              ]
+            },
+            {
+              "name": "Controlled-Z",
+              "symbol": "CZ",
+              "description": "Applies Z gate to target if control is |1⟩",
+              "effect": "Adds phase -1 to |11⟩ state"
+            },
+            {
+              "name": "Toffoli",
+              "symbol": "CCX",
+              "description": "Controlled-controlled-X gate (quantum AND)",
+              "qubits": 3,
+              "effect": "Flips target only if both controls are |1⟩"
+            }
+          ]
+        }
+      },
+      {
+        "id": "circuit-construction",
+        "title": "Building Quantum Circuits",
+        "duration": "35 min",
+        "difficulty": "intermediate",
+        "content": {
+          "introduction": "Learn to combine quantum gates into circuits that perform useful computations.",
+          "principles": [
+            "Gates are applied left to right in time order",
+            "Quantum circuits are reversible (unitary operations)",
+            "Measurements are irreversible and collapse superposition",
+            "Circuit depth affects decoherence and error rates"
+          ],
+          "examples": [
+            {
+              "name": "Bell State Preparation",
+              "circuit": "H-●-",
+              "description": "Creates maximally entangled state",
+              "steps": [
+                "Apply H to first qubit: |00⟩ → (|00⟩+|10⟩)/√2",
+                "Apply CNOT: (|00⟩+|10⟩)/√2 → (|00⟩+|11⟩)/√2"
+              ]
+            },
+            {
+              "name": "Quantum Teleportation",
+              "qubits": 3,
+              "description": "Transfer quantum state using entanglement",
+              "applications": "Quantum communication protocols"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "algorithms": {
+    "title": "Quantum Algorithms",
+    "description": "Explore famous quantum algorithms and their applications",
+    "lessons": [
+      {
+        "id": "deutsch-jozsa",
+        "title": "Deutsch-Jozsa Algorithm",
+        "duration": "40 min",
+        "difficulty": "advanced",
+        "content": {
+          "introduction": "The Deutsch-Jozsa algorithm determines if a function is constant or balanced with just one query.",
+          "problem": "Given a function f:{0,1}ⁿ → {0,1}, determine if f is constant or balanced",
+          "classical_complexity": "2^(n-1) + 1 queries in worst case",
+          "quantum_complexity": "1 query",
+          "algorithm_steps": [
+            "Initialize n qubits in |0⟩ and ancilla in |1⟩",
+            "Apply Hadamard to all qubits",
+            "Apply oracle function Uf",
+            "Apply Hadamard to first n qubits",
+            "Measure first n qubits"
+          ],
+          "result_interpretation": {
+            "all_zeros": "Function is constant",
+            "any_one": "Function is balanced"
+          }
+        }
+      },
+      {
+        "id": "grovers-algorithm",
+        "title": "Grover's Search Algorithm",
+        "duration": "45 min",
+        "difficulty": "advanced",
+        "content": {
+          "introduction": "Grover's algorithm provides quadratic speedup for searching unsorted databases.",
+          "problem": "Find marked item in unsorted database of N items",
+          "classical_complexity": "O(N) queries",
+          "quantum_complexity": "O(√N) queries",
+          "key_components": [
+            "Oracle function that marks target items",
+            "Diffusion operator (amplitude amplification)",
+            "Optimal number of iterations: π√N/4"
+          ],
+          "geometric_interpretation": "Rotation in 2D subspace spanned by marked and unmarked states",
+          "applications": [
+            "Database search",
+            "Optimization problems",
+            "Cryptanalysis"
+          ]
+        }
+      },
+      {
+        "id": "shors-algorithm",
+        "title": "Shor's Factoring Algorithm",
+        "duration": "60 min",
+        "difficulty": "expert",
+        "content": {
+          "introduction": "Shor's algorithm efficiently factors large integers, threatening RSA cryptography.",
+          "problem": "Factor composite number N into prime factors",
+          "classical_complexity": "Exponential time",
+          "quantum_complexity": "Polynomial time",
+          "key_insights": [
+            "Factoring reduces to period finding",
+            "Quantum Fourier Transform finds periods efficiently",
+            "Classical post-processing extracts factors"
+          ],
+          "algorithm_phases": [
+            "Classical preprocessing",
+            "Quantum period finding",
+            "Classical factor extraction"
+          ],
+          "impact": "Breaks RSA encryption, motivates post-quantum cryptography"
+        }
+      }
+    ]
+  },
+  "applications": {
+    "title": "Quantum Computing Applications",
+    "description": "Discover real-world applications of quantum computing",
+    "lessons": [
+      {
+        "id": "quantum-cryptography",
+        "title": "Quantum Cryptography",
+        "duration": "35 min",
+        "difficulty": "intermediate",
+        "content": {
+          "introduction": "Quantum mechanics enables provably secure communication protocols.",
+          "protocols": [
+            {
+              "name": "BB84",
+              "description": "First quantum key distribution protocol",
+              "security": "Based on no-cloning theorem"
+            },
+            {
+              "name": "E91",
+              "description": "Uses entangled pairs for key distribution",
+              "advantage": "Detects eavesdropping through Bell inequality violations"
+            }
+          ],
+          "applications": [
+            "Secure government communications",
+            "Banking and financial transactions",
+            "Military and defense systems"
+          ]
+        }
+      },
+      {
+        "id": "quantum-simulation",
+        "title": "Quantum Simulation",
+        "duration": "40 min",
+        "difficulty": "intermediate",
+        "content": {
+          "introduction": "Quantum computers naturally simulate quantum systems that are intractable classically.",
+          "applications": [
+            {
+              "field": "Chemistry",
+              "examples": ["Molecular dynamics", "Catalyst design", "Drug discovery"],
+              "impact": "Accelerate pharmaceutical development"
+            },
+            {
+              "field": "Materials Science",
+              "examples": ["Superconductor design", "Battery materials", "Solar cells"],
+              "impact": "Enable new materials with desired properties"
+            },
+            {
+              "field": "Physics",
+              "examples": ["Many-body systems", "Quantum phase transitions", "High-energy physics"],
+              "impact": "Understand fundamental physics phenomena"
+            }
+          ]
+        }
+      },
+      {
+        "id": "quantum-optimization",
+        "title": "Quantum Optimization",
+        "duration": "45 min",
+        "difficulty": "advanced",
+        "content": {
+          "introduction": "Quantum algorithms can solve optimization problems with potential advantages over classical methods.",
+          "algorithms": [
+            {
+              "name": "QAOA",
+              "full_name": "Quantum Approximate Optimization Algorithm",
+              "description": "Hybrid quantum-classical algorithm for combinatorial optimization"
+            },
+            {
+              "name": "VQE",
+              "full_name": "Variational Quantum Eigensolver",
+              "description": "Find ground state energies of quantum systems"
+            }
+          ],
+          "applications": [
+            "Portfolio optimization in finance",
+            "Route optimization in logistics",
+            "Resource allocation in telecommunications",
+            "Protein folding prediction"
+          ]
+        }
+      }
+    ]
+  }
+}

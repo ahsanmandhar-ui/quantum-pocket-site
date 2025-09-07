@@ -1,0 +1,8 @@
+fastapi
+uvicorn[standard]
+qiskit
+requests
+beautifulsoup4
+nltk
+python-multipart
+typing_extensions

@@ -1,0 +1,42 @@
+{
+  "name": "quantum-pocket-site",
+  "version": "1.0.0",
+  "description": "Interactive quantum computing educational platform",
+  "main": "app.py",
+  "scripts": {
+    "start": "python app.py",
+    "dev": "python app.py",
+    "build": "npm run build:react",
+    "build:react": "npx webpack --mode production",
+    "dev:react": "npx webpack --mode development --watch",
+    "install:python": "pip install -r requirements.txt",
+    "test": "python -m pytest tests/"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.22.0",
+    "@babel/preset-react": "^7.22.0",
+    "babel-loader": "^9.1.0",
+    "css-loader": "^6.8.0",
+    "style-loader": "^3.3.0",
+    "webpack": "^5.88.0",
+    "webpack-cli": "^5.1.0"
+  },
+  "keywords": [
+    "quantum-computing",
+    "education",
+    "simulation",
+    "react",
+    "python",
+    "flask"
+  ],
+  "author": "Quantum Pocket Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/quantum-pocket/quantum-pocket-site.git"
+  }
+}
